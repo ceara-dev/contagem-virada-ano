@@ -326,7 +326,7 @@ hero.addEventListener('pointerdown', e => {
 const hour = new Date().getHours();
 const hello = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
 const say = left =>
-  left <= 0 ? 'Feliz 2027! Que venha leve, com saúde e muita gente boa por perto.' :
+  left <= 0 ? 'Feliz 2027! Que cada pedido seu se realize neste ano novo.' :
   left < 6e4 ? 'Todo mundo junto agora. Já pode abrir o espumante!' :
   left < 6e5 ? 'Separe as doze uvas: uma para cada mês, e um pedido em cada.' :
   left < H ? 'Última hora de 2026. Liga pra quem você ama.' :
@@ -358,11 +358,11 @@ $('tn').textContent = `1 de ${tips.length}`;
 
 /* mensagem para compartilhar */
 const notes = [
-  'Feliz 2027! Que o ano novo chegue leve, com saúde, paz e muitos motivos pra sorrir. Obrigado por fazer parte do meu 2026. Um abraço apertado!',
-  '2026 foi melhor porque você estava nele. Que 2027 traga tudo de bom que você merece. Feliz Ano Novo!',
-  'Que em 2027 sobrem abraços, risadas e sonhos realizados. Feliz Ano Novo pra você e pra toda a sua família!',
-  'Doze uvas, sete ondas e um desejo só: que 2027 seja incrível pra você. Feliz Ano Novo!',
-  'Mesmo de longe, meu abraço chega aí. Que 2027 seja de reencontros, saúde e alegria. Feliz Ano Novo!'
+  'Feliz 2027! Que todos os seus desejos saiam do papel e virem realidade neste ano novo. Um abraço apertado!',
+  'Que 2027 seja o ano em que você realiza aquilo que mais sonha. Feliz Ano Novo!',
+  'Doze uvas, sete ondas e um desejo só: que você consiga realizar cada pedido que fez nesta virada. Feliz 2027!',
+  'Feliz Ano Novo! Que em 2027 não falte saúde, coragem e sorte pra você conquistar todos os seus desejos.',
+  'Mesmo de longe, torço por você: que 2027 traga cada desejo seu realizado, um por um. Feliz Ano Novo!'
 ];
 let ni = 0;
 const waLink = () => 'https://wa.me/?text=' + encodeURIComponent(notes[ni]);
