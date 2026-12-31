@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contagem para 2027</title>
-<meta name="claude:search" content="Contagem regressiva de Réveillon da virada de 2026 para 2027, com fogos de artifício animados que também explodem onde você toca no céu. Widgets ao vivo com horas restantes, progresso do ano, último dia, a virada pelo mundo, tradições de ano novo e uma lista de pedidos para 2027, que aparece na tela à meia-noite e depois vira uma lista para marcar o que se realizou. Nos últimos dez segundos a contagem ocupa a tela com bipes e termina com confete; o botão de som liga o estouro dos fogos. Tons de ameixa, dourado e coral; também chamado de countdown de ano novo ou relógio da virada.">
+<meta name="claude:search" content="Contagem regressiva de Réveillon da virada de 2026 para 2027, com fogos de artifício animados que também explodem onde você toca no céu. Widgets ao vivo com horas restantes, progresso do ano, último dia, a virada pelo mundo, tradições de ano novo e uma lista de pedidos para 2027, que aparece na tela à meia-noite e depois vira uma lista para marcar o que se realizou. Nos últimos dez segundos a contagem ocupa a tela com bipes e termina com confete; o botão de som liga o estouro dos fogos. Um contador mostra quantas visitas o site já teve. Tons de ameixa, dourado e coral; também chamado de countdown de ano novo ou relógio da virada.">
 <meta name="description" content="Fogos com som, contagem final na tela e seus pedidos para o ano novo. Feliz 2027!">
 <meta name="theme-color" content="#1c0b2b">
 <meta property="og:type" content="website">
@@ -114,6 +114,7 @@ input::placeholder{color:#9d87a8}
 .ol p{margin:0 0 12px;color:var(--soft)}
 .ol form{margin-top:4px}
 .empty{color:var(--soft);font-size:15px}
+.w[hidden]{display:none}
 .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:#25d366;color:#0b2a17;transition:transform .15s}
 .wa:hover{transform:translateY(-2px)}
@@ -231,6 +232,11 @@ input::placeholder{color:#9d87a8}
       <p class="lab">Feriado</p>
       <b class="num big" style="color:var(--coral)">1º</b>
       <p>de janeiro de 2027 cai numa sexta-feira. Fim de semana prolongado!</p>
+    </section>
+    <section class="w ink" id="vw" hidden>
+      <p class="lab">Visitas ao site</p>
+      <b class="num big" id="vn" style="color:var(--gold)">0</b>
+      <p id="vl">visitas até agora. Obrigado por passar a virada aqui!</p>
     </section>
   </div>
   <p class="note">A contagem usa o relógio do seu aparelho. Os horários pelo mundo usam os fusos de 31 de dezembro, com horário de verão onde houver.</p>
@@ -656,6 +662,33 @@ $('sim').addEventListener('click', () => {
 $('snd').addEventListener('click', () => setSound(!soundOn));
 $('snd2').addEventListener('click', () => setSound(!soundOn));
 setSound(soundOn);
+
+/* contador de visitas: só no site publicado, uma vez por sessão do navegador */
+{
+  const NS = 'ceara-dev-contagem-virada-ano', K = 'visitas';
+  const show = n => {
+    $('vw').hidden = false;
+    $('vl').textContent = (n === 1 ? 'visita' : 'visitas') + ' até agora. Obrigado por passar a virada aqui!';
+    const fmt = v => Math.round(v).toLocaleString('pt-BR');
+    if (calm) { $('vn').textContent = fmt(n); return; }
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1400); $('vn').textContent = fmt(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  if (location.hostname === 'ceara-dev.github.io') {
+    let seen = false;
+    try { seen = sessionStorage.getItem('visitou2027') === '1'; } catch (e) {}
+    fetch(`https://abacus.jasoncameron.dev/${seen ? 'get' : 'hit'}/${NS}/${K}`)
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        const n = Number(d.value);
+        if (!Number.isFinite(n) || n < 1) return;
+        try { sessionStorage.setItem('visitou2027', '1'); } catch (e) {}
+        show(n);
+      })
+      .catch(() => {});
+  }
+}
 
 /* rascunho do desejo sobrevive a uma nova versão da página */
 const hot = window.claude?.hot;
