@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contagem para 2027</title>
+<meta name="claude:search" content="Contagem regressiva de Réveillon da virada de 2026 para 2027, com fogos de artifício animados que também explodem onde você toca no céu. Widgets ao vivo com horas restantes, progresso do ano, último dia, a virada pelo mundo, tradições de ano novo e uma lista de desejos para 2027. Nos últimos dez segundos a contagem ocupa a tela e termina com confete. Tons de ameixa, dourado e coral; também chamado de countdown de ano novo ou relógio da virada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c0b2b;--deep:#12061b;--ink:#fbefe0;--soft:#cdb9d6;--gold:#f2d49b;--coral:#ff6f8e;--sky:#8fd0ff;--card:#2b1440;--dark:#2a1230}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,.num{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+h2{font-size:clamp(32px,4.5vw,44px);font-weight:800;margin-bottom:6px}
+.lead{margin:0 0 22px;color:var(--soft);max-width:60ch}
+.hero{position:relative;min-height:min(700px,88vh);display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(#0c0414,var(--bg));cursor:crosshair}
+#fw,#city{position:absolute;left:0;width:100%}
+#fw{top:0;height:100%;display:block}
+#city{bottom:0;height:clamp(70px,14vw,130px);pointer-events:none}
+.hc{position:relative;z-index:1;width:min(100%,960px);padding-bottom:clamp(64px,11vw,120px);pointer-events:none}
+.hc button{pointer-events:auto}
+.kick{margin:0 0 8px;color:var(--soft);font-weight:500}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,24px);margin:clamp(18px,3vw,30px) auto 10px;max-width:860px}
+.u{background:rgb(18 6 27/.5);border:1px solid rgb(242 212 155/.22);border-radius:18px;padding:clamp(8px,1.6vw,18px) 4px;overflow:hidden}
+.u .num{display:block;font-size:clamp(52px,12vw,140px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.u span{font-size:clamp(13px,1.6vw,16px);color:var(--soft)}
+.flip{animation:flip .45s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes flip{from{transform:translateY(-35%) scale(.9);opacity:.15}to{transform:none;opacity:1}}
+#msg{margin:14px auto 6px;max-width:46ch;font-size:clamp(17px,2.2vw,20px);transition:opacity .5s,transform .5s}
+#msg.out{opacity:0;transform:translateY(6px)}
+.hint{margin:0 0 18px;color:var(--soft);font-size:14px}
+button{font:inherit;font-weight:700;color:var(--deep);background:var(--gold);border:0;border-radius:999px;min-height:44px;padding:0 22px;cursor:pointer;transition:transform .15s,background .2s}
+button:hover{background:#fbe3b4;transform:translateY(-2px)}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.new h1{color:var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:minmax(172px,auto);grid-auto-flow:dense;gap:16px;max-width:1240px}
+.w{border-radius:26px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden;animation:up .7s both cubic-bezier(.2,.8,.3,1);animation-delay:calc(var(--i,0)*90ms);transition:transform .25s}
+.w:hover{transform:translateY(-4px) rotate(-.4deg)}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.w p{margin:0}
+.m{grid-column:span 2}
+.l{grid-column:span 2;grid-row:span 2}
+.gold{background:var(--gold);color:var(--dark)}
+.coral{background:var(--coral);color:var(--dark)}
+.card{background:var(--card)}
+.ink{background:var(--deep);border:1px solid rgb(242 212 155/.25)}
+.lab{font-size:14px;font-weight:700}
+.w .num{font-weight:800;font-variant-numeric:tabular-nums}
+.big{font-size:clamp(60px,9vw,76px)}
+.mid{font-size:clamp(44px,8vw,64px);color:var(--gold)}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+#rg{transition:stroke-dasharray 1s ease}
+.ring b{font-family:"Big Shoulders Display",Impact,sans-serif;font-size:28px;font-variant-numeric:tabular-nums;line-height:1}
+.bar{height:14px;border-radius:9px;background:rgb(255 255 255/.12);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:9px;transition:width 1s;position:relative}
+.bar i::after{content:"";position:absolute;right:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;opacity:.85;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(.6);opacity:.4}}
+.row2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.city{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;flex:1}
+.city li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgb(255 255 255/.08);font-size:15px;transition:color .4s}
+.city li:last-child{border:0}
+.city em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.city .on em{color:var(--gold);font-weight:700}
+.city .on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;vertical-align:middle;animation:beat 1.6s infinite}
+.tip{font-size:clamp(20px,2.6vw,24px);font-weight:500;line-height:1.3;transition:opacity .45s,transform .45s}
+.tip.out{opacity:0;transform:translateX(-12px)}
+.tipf{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--dark)}
+.coral button,.gold button{background:var(--dark);color:var(--ink)}
+.coral button:hover{background:#3d1b46}
+form{display:flex;gap:8px}
+input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:14px;border:1px solid rgb(242 212 155/.35);background:var(--deep);color:var(--ink);padding:0 14px}
+input::placeholder{color:#9d87a8}
+#wl{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1;align-content:start}
+#wl li{display:flex;align-items:center;gap:10px;background:rgb(255 255 255/.06);border-radius:14px;padding:8px 8px 8px 14px;animation:up .45s both}
+#wl li span{flex:1;overflow-wrap:anywhere}
+#wl li button{background:transparent;color:var(--soft);min-height:36px;min-width:36px;padding:0;font-size:20px;line-height:1}
+#wl li button:hover{color:var(--coral);transform:none}
+.empty{color:var(--soft);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:#25d366;color:#0b2a17;transition:transform .15s}
+.wa:hover{transform:translateY(-2px)}
+.wa:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wa svg{width:20px;height:20px;flex:none}
+.share{font-size:clamp(18px,2.2vw,21px);line-height:1.4;font-weight:500;transition:opacity .45s}
+.share.out{opacity:0}
+.gold .ghost{background:transparent;color:var(--dark);border:2px solid var(--dark)}
+#ov .share{max-width:40ch;margin:0 auto 18px;color:var(--ink)}
+#ov .acts{justify-content:center}
+.note{color:var(--soft);font-size:14px;margin:20px 0 0;max-width:70ch}
+#ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;text-align:center;background:rgb(12 4 20/.78);overflow:hidden;padding:16px}
+#ov.show{display:grid}
+#on{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:min(48vw,52vh);line-height:1;color:var(--gold)}
+.pulse{animation:pulse .9s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pulse{from{transform:scale(1.7);opacity:0}to{transform:none;opacity:1}}
+#oh{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(56px,14vw,150px);line-height:1;color:var(--coral);margin:0}
+#oh span{display:inline-block;animation:hop .9s both cubic-bezier(.3,1.6,.5,1);animation-delay:calc(var(--k)*60ms)}
+@keyframes hop{from{transform:translateY(60%) scale(.4);opacity:0}}
+#ot{font-size:clamp(17px,2.4vw,22px);max-width:34ch;margin:14px auto 22px}
+#ox{position:absolute;top:16px;right:16px}
+.cf{position:absolute;top:-20px;pointer-events:none;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.w{padding:14px;border-radius:22px}.ring svg{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<header class="hero band" id="hero">
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <div class="hc">
+    <p class="kick" id="hi">Boa noite! Hoje é o último dia de 2026.</p>
+    <h1 id="ht">Contagem para 2027</h1>
+    <div class="cd" role="timer" aria-label="Tempo até 2027">
+      <div class="u"><b class="num" id="dd">00</b><span>dias</span></div>
+      <div class="u"><b class="num" id="hh">00</b><span>horas</span></div>
+      <div class="u"><b class="num" id="mm">00</b><span>minutos</span></div>
+      <div class="u"><b class="num" id="ss">00</b><span>segundos</span></div>
+    </div>
+    <p id="msg">Ainda dá tempo de escolher a roupa branca e gelar o espumante.</p>
+    <p class="hint">Toque no céu para soltar um fogo</p>
+    <button id="sim" type="button">Simular a virada</button>
+  </div>
+  <svg id="city" viewBox="0 0 1000 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
+
+<main class="band">
+  <h2>Momento de viradas</h2>
+  <p class="lead">Pra acompanhar as últimas horas do ano sem perder nada, e chegar em 2027 com os pedidos prontos.</p>
+  <div class="grid">
+    <section class="w gold" style="--i:0">
+      <p class="lab">Horas para 2027</p>
+      <b class="num big" id="wh">0</b>
+      <p id="whl">horas restantes</p>
+    </section>
+
+    <section class="w coral" style="--i:1">
+      <p class="lab">2026 concluído</p>
+      <div class="ring">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgb(42 18 48/.2)" stroke-width="12"/><circle id="rg" cx="50" cy="50" r="42" fill="none" stroke="#2a1230" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+      </div>
+      <b id="rp">0%</b>
+    </section>
+
+    <section class="w m card" style="--i:2">
+      <p class="lab" id="dl">Último dia de 2026</p>
+      <b class="num mid" id="dp">0%</b>
+      <div class="bar"><i id="db" style="width:0"></i></div>
+      <div class="row2"><span id="de">00:00 passados</span><span id="dr">restam 00:00</span></div>
+    </section>
+
+    <section class="w m gold" style="--i:3">
+      <p class="lab">Mande um abraço de Ano Novo</p>
+      <p class="share" id="sm">Feliz 2027!</p>
+      <div class="acts">
+        <a class="wa" id="sw" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Enviar no WhatsApp</a>
+        <button type="button" id="sc">Copiar</button>
+        <button type="button" class="ghost" id="sn">Outra mensagem</button>
+      </div>
+    </section>
+
+    <section class="w l card" style="--i:4">
+      <p class="lab">Meus desejos para 2027</p>
+      <form id="wf">
+        <input id="wi" maxlength="80" placeholder="Viajar com a família…" aria-label="Novo desejo" autocomplete="off">
+        <button type="submit">Pedir</button>
+      </form>
+      <ul id="wl"></ul>
+      <p class="row2" id="wc">Ficam guardados só neste aparelho.</p>
+    </section>
+
+    <section class="w m coral" style="--i:4">
+      <p class="lab">Tradição de Réveillon</p>
+      <p class="tip" id="tp">Vista branco para começar o ano em paz.</p>
+      <div class="tipf"><span id="tn">1 de 8</span><button id="tb" type="button">Outra</button></div>
+    </section>
+
+    <section class="w l card" style="--i:5">
+      <p class="lab">A virada pelo mundo</p>
+      <ul class="city" id="ct"></ul>
+    </section>
+
+    <section class="w m ink" style="--i:6">
+      <p class="lab">Relógio da virada</p>
+      <b class="num mid" id="cl">00:00:00</b>
+      <p class="row2" id="cll">até a meia-noite</p>
+    </section>
+
+    <section class="w card" style="--i:7">
+      <p class="lab">Feriado</p>
+      <b class="num big" style="color:var(--coral)">1º</b>
+      <p>de janeiro de 2027 cai numa sexta-feira. Fim de semana prolongado!</p>
+    </section>
+  </div>
+  <p class="note">A contagem usa o relógio do seu aparelho. Os horários pelo mundo usam os fusos de 31 de dezembro, com horário de verão onde houver.</p>
+</main>
+
+<div id="ov" role="dialog" aria-label="Contagem final">
+  <button id="ox" type="button">Fechar</button>
+  <div id="ob">
+    <div id="on">10</div>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const p2 = n => String(n).padStart(2, '0');
+const T = new Date(2027, 0, 1).getTime();
+const S = new Date(2026, 0, 1).getTime();
+const UTC = Date.UTC(2027, 0, 1);
+const H = 36e5, D = 864e5;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cols = ['#f2d49b', '#ff6f8e', '#8fd0ff', '#fbefe0', '#ffb36b'];
+let shift = 0;
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* silhueta da cidade */
+let x = 0, city = '';
+while (x < 1000) {
+  const w = 34 + rnd()*48, h = 34 + rnd()*90, top = 130 - h;
+  city += `<rect x="${x.toFixed(0)}" y="${top.toFixed(0)}" width="${(w+1).toFixed(0)}" height="${h.toFixed(0)}" fill="${rnd()>.5?'#0d0414':'#170824'}"/>`;
+  for (let wy = top + 8; wy < 124; wy += 12)
+    for (let wx = x + 6; wx < x + w - 6; wx += 10)
+      if (rnd() > .72) city += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="4" height="5" fill="#f2d49b" opacity="${(rnd()*.5+.4).toFixed(2)}"/>`;
+  x += w;
+}
+$('city').innerHTML = city;
+
+/* fogos em canvas */
+const cv = $('fw'), cx = cv.getContext('2d'), hero = $('hero');
+let W = 0, Hh = 0;
+const stars = Array.from({length: 90}, () => ({x: Math.random(), y: Math.random() * .75, r: Math.random() * 1.3 + .4, p: Math.random() * 6.3, s: Math.random() * 1.5 + .5}));
+const rockets = [], sparks = [];
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = hero.clientWidth; Hh = hero.clientHeight;
+  cv.width = W * dpr; cv.height = Hh * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (calm) still();
+}
+const fwObs = new ResizeObserver(size);
+fwObs.observe(hero);
+
+function launch(tx, ty) {
+  const sx = tx ?? W * (.15 + Math.random() * .7);
+  const ex = tx ?? sx + (Math.random() - .5) * W * .2;
+  const ey = ty ?? Hh * (.12 + Math.random() * .3);
+  rockets.push({x: sx, y: Hh, tx: ex, ty: ey, c: cols[Math.floor(Math.random() * cols.length)]});
+}
+function boom(x, y, c, n) {
+  const ring = Math.random() < .3;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = ring ? 3.2 : Math.random() * 3.6 + .6;
+    sparks.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: 1, d: .010 + Math.random() * .01, c: Math.random() < .2 ? '#fff' : c});
+  }
+}
+function still() {
+  cx.clearRect(0, 0, W, Hh);
+  stars.forEach(s => { cx.globalAlpha = .6; cx.fillStyle = '#fbefe0'; cx.beginPath(); cx.arc(s.x * W, s.y * Hh, s.r, 0, 7); cx.fill(); });
+  [[.2,.25],[.78,.2],[.5,.12]].forEach(([bx, by], i) => {
+    cx.strokeStyle = cols[i]; cx.lineWidth = 2; cx.globalAlpha = .7;
+    for (let k = 0; k < 18; k++) { const a = k / 18 * 6.283, r = Math.min(W, Hh) * .12; cx.beginPath(); cx.moveTo(bx*W + Math.cos(a)*r*.3, by*Hh + Math.sin(a)*r*.3); cx.lineTo(bx*W + Math.cos(a)*r, by*Hh + Math.sin(a)*r); cx.stroke(); }
+  });
+  cx.globalAlpha = 1;
+}
+let lastLaunch = 0, rate = 1500;
+function frame(t) {
+  cx.clearRect(0, 0, W, Hh);
+  for (const s of stars) {
+    cx.globalAlpha = .25 + .45 * (Math.sin(t / 1000 * s.s + s.p) + 1) / 2;
+    cx.fillStyle = '#fbefe0';
+    cx.beginPath(); cx.arc(s.x * W, s.y * Hh, s.r, 0, 7); cx.fill();
+  }
+  if (t - lastLaunch > rate && !document.hidden) { launch(); lastLaunch = t; }
+  cx.lineCap = 'round';
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i], dx = r.tx - r.x, dy = r.ty - r.y;
+    const nx = r.x + dx * .045, ny = r.y + Math.min(dy * .045, -2.5);
+    cx.globalAlpha = 1; cx.strokeStyle = r.c; cx.lineWidth = 2.2;
+    cx.beginPath(); cx.moveTo(r.x, r.y + 8); cx.lineTo(nx, ny); cx.stroke();
+    r.x = nx; r.y = ny;
+    if (r.y <= r.ty + 4) { boom(r.x, r.y, r.c, 70 + Math.floor(Math.random() * 50)); rockets.splice(i, 1); }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.vx *= .975; p.vy = p.vy * .975 + .045; p.a -= p.d;
+    if (p.a <= 0) { sparks.splice(i, 1); continue; }
+    cx.globalAlpha = p.a; cx.strokeStyle = p.c; cx.lineWidth = 1.8;
+    cx.beginPath(); cx.moveTo(p.x - p.vx * 3, p.y - p.vy * 3); cx.lineTo(p.x, p.y); cx.stroke();
+    p.x += p.vx; p.y += p.vy;
+  }
+  if (sparks.length > 2500) sparks.splice(0, sparks.length - 2500);
+  cx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+if (!calm) requestAnimationFrame(frame);
+hero.addEventListener('pointerdown', e => {
+  if (calm || e.target.closest('button')) return;
+  const b = cv.getBoundingClientRect();
+  launch(e.clientX - b.left, e.clientY - b.top);
+});
+
+/* mensagens humanas conforme a hora */
+const hour = new Date().getHours();
+const hello = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
+const say = left =>
+  left <= 0 ? 'Feliz 2027! Que venha leve, com saúde e muita gente boa por perto.' :
+  left < 6e4 ? 'Todo mundo junto agora. Já pode abrir o espumante!' :
+  left < 6e5 ? 'Separe as doze uvas: uma para cada mês, e um pedido em cada.' :
+  left < H ? 'Última hora de 2026. Liga pra quem você ama.' :
+  left < 3 * H ? 'A ceia já está cheirando? Chama todo mundo pra perto.' :
+  left < 6 * H ? 'Ainda dá tempo de escolher a roupa branca e gelar o espumante.' :
+  'Ainda falta um pouco. Aproveita o dia, que a festa vem aí.';
+let lastMsg = '';
+function setMsg(m) {
+  if (m === lastMsg) return;
+  const el = $('msg');
+  if (!lastMsg || calm) { el.textContent = m; lastMsg = m; return; }
+  lastMsg = m; el.classList.add('out');
+  setTimeout(() => { el.textContent = m; el.classList.remove('out'); }, 450);
+}
+
+/* tradições */
+const tips = ['Vista branco para começar o ano em paz.', 'Pule sete ondas e faça um pedido em cada uma.', 'Coma doze uvas à meia-noite, uma para cada mês.', 'Um prato de lentilha traz fartura para o ano todo.', 'Guarde sementes de romã na carteira para atrair dinheiro.', 'Entre em 2027 com o pé direito.', 'Abrace forte quem estiver do seu lado na virada.', 'Escreva o que quer deixar em 2026 e jogue fora o papel.'];
+let ti = 0;
+function nextTip() {
+  ti = (ti + 1) % tips.length;
+  const el = $('tp');
+  el.classList.add('out');
+  setTimeout(() => { el.textContent = tips[ti]; $('tn').textContent = `${ti + 1} de ${tips.length}`; el.classList.remove('out'); }, calm ? 0 : 450);
+}
+$('tb').addEventListener('click', nextTip);
+let tipTimer = setInterval(nextTip, 9000);
+$('tb').addEventListener('click', () => { clearInterval(tipTimer); tipTimer = setInterval(nextTip, 9000); });
+$('tn').textContent = `1 de ${tips.length}`;
+
+/* mensagem para compartilhar */
+const notes = [
+  'Feliz 2027! Que o ano novo chegue leve, com saúde, paz e muitos motivos pra sorrir. Obrigado por fazer parte do meu 2026. Um abraço apertado!',
+  '2026 foi melhor porque você estava nele. Que 2027 traga tudo de bom que você merece. Feliz Ano Novo!',
+  'Que em 2027 sobrem abraços, risadas e sonhos realizados. Feliz Ano Novo pra você e pra toda a sua família!',
+  'Doze uvas, sete ondas e um desejo só: que 2027 seja incrível pra você. Feliz Ano Novo!',
+  'Mesmo de longe, meu abraço chega aí. Que 2027 seja de reencontros, saúde e alegria. Feliz Ano Novo!'
+];
+let ni = 0;
+const waLink = () => 'https://wa.me/?text=' + encodeURIComponent(notes[ni]);
+function showNote() {
+  $('sm').textContent = notes[ni];
+  $('sw').href = waLink();
+  const ow = $('ow'); if (ow) ow.href = waLink();
+  const ot = $('ot'); if (ot) ot.textContent = notes[ni];
+}
+$('sn').addEventListener('click', () => {
+  ni = (ni + 1) % notes.length;
+  const el = $('sm');
+  el.classList.add('out');
+  setTimeout(() => { showNote(); el.classList.remove('out'); }, calm ? 0 : 400);
+});
+async function copyNote(btn) {
+  const was = btn.textContent;
+  try { await navigator.clipboard.writeText(notes[ni]); btn.textContent = 'Copiado!'; }
+  catch (e) { btn.textContent = 'Não deu para copiar'; }
+  setTimeout(() => { btn.textContent = was; }, 2000);
+}
+$('sc').addEventListener('click', e => copyNote(e.currentTarget));
+showNote();
+
+/* desejos */
+const KEY = 'desejos2027';
+let wishes = [];
+try { wishes = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(wishes)) wishes = []; } catch (e) { wishes = []; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawWishes() {
+  $('wl').innerHTML = wishes.length
+    ? wishes.map((w, i) => `<li><span>${esc(w)}</span><button type="button" data-i="${i}" aria-label="Remover desejo">×</button></li>`).join('')
+    : '<li class="empty" style="background:none;padding:0">Escreva o primeiro pedido. Saúde? Uma viagem? Mais tempo com quem importa?</li>';
+  $('wc').textContent = wishes.length ? `${wishes.length} ${wishes.length === 1 ? 'desejo guardado' : 'desejos guardados'} só neste aparelho` : 'Ficam guardados só neste aparelho.';
+}
+function saveWishes() { try { localStorage.setItem(KEY, JSON.stringify(wishes)); } catch (e) {} drawWishes(); }
+$('wf').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('wi').value.trim();
+  if (!v) return;
+  wishes.push(v); $('wi').value = ''; saveWishes();
+  if (!calm) { const b = cv.getBoundingClientRect(); launch(b.width * (.3 + Math.random() * .4), b.height * .25); }
+});
+$('wl').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]');
+  if (b) { wishes.splice(+b.dataset.i, 1); saveWishes(); }
+});
+
+/* contagem */
+const cities = [['Kiritimati', 14], ['Auckland', 13], ['Sydney', 11], ['Tóquio', 9], ['Dubai', 4], ['Paris', 1], ['Lisboa', 0], ['São Paulo', -3], ['Nova York', -5], ['Los Angeles', -8], ['Honolulu', -10]];
+$('ct').innerHTML = cities.map(([n], i) => `<li id="c${i}"><span>${n}</span><em>…</em></li>`).join('');
+const short = ms => {
+  const h = Math.floor(ms / H), m = Math.floor(ms % H / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  return h ? `${h}h ${p2(m)}min` : `${m}min ${p2(s)}s`;
+};
+const clock = ms => `${p2(Math.floor(ms / H))}:${p2(Math.floor(ms % H / 6e4))}:${p2(Math.floor(ms % 6e4 / 1e3))}`;
+const pct = (v, d) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}) + '%';
+function setNum(id, v) {
+  const el = $(id);
+  if (el.textContent === v) return;
+  el.textContent = v;
+  if (!calm) { el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); }
+}
+
+/* contagem final e festa */
+let celebrated = Date.now() >= T, closed = false, ovTimer = 0;
+const ov = $('ov');
+function finalCount(n) {
+  if (closed) return;
+  ov.classList.add('show');
+  let el = $('on');
+  if (!el) { $('ob').innerHTML = '<div id="on"></div>'; el = $('on'); }
+  if (el.textContent === String(n)) return;
+  el.textContent = n;
+  if (!calm) { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+}
+function party() {
+  celebrated = true;
+  if (closed) return;
+  ov.classList.add('show');
+  $('ob').innerHTML = `<p id="oh">${[...'Feliz 2027!'].map((c, k) => `<span style="--k:${k}">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</p><p id="ot" class="share"></p><div class="acts"><a class="wa" id="ow" href="#" target="_blank" rel="noopener">${$('sw').querySelector('svg').outerHTML}Enviar no WhatsApp</a><button type="button" id="oy">Copiar</button><button type="button" id="oc">Continuar a festa</button></div>`;
+  showNote();
+  $('oc').addEventListener('click', closeOv);
+  $('oy').addEventListener('click', e => { clearTimeout(ovTimer); copyNote(e.currentTarget); });
+  $('ow').addEventListener('click', () => clearTimeout(ovTimer));
+  if (!calm) {
+    ov.insertAdjacentHTML('beforeend', Array.from({length: 90}, () =>
+      `<i class="cf" style="left:${(Math.random() * 100).toFixed(1)}%;background:${cols[Math.floor(Math.random() * cols.length)]};--dx:${((Math.random() - .5) * 200).toFixed(0)}px;--r:${(Math.random() * 900).toFixed(0)}deg;animation-duration:${(2.8 + Math.random() * 2.6).toFixed(2)}s;animation-delay:${(Math.random() * .8).toFixed(2)}s"></i>`).join(''));
+    for (let k = 0; k < 6; k++) setTimeout(() => launch(), k * 180);
+  }
+  clearTimeout(ovTimer);
+  ovTimer = setTimeout(closeOv, 20000);
+}
+function closeOv() {
+  closed = true;
+  ov.classList.remove('show');
+  ov.querySelectorAll('.cf').forEach(c => c.remove());
+}
+$('ox').addEventListener('click', closeOv);
+addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('show')) closeOv(); });
+
+function tick() {
+  const now = Date.now() + shift;
+  const left = T - now, done = left <= 0;
+  const t = done ? now - T : left + 999;
+  document.body.classList.toggle('new', done);
+  $('ht').textContent = done ? 'Feliz 2027!' : 'Contagem para 2027';
+  $('hi').textContent = done ? `${hello}! Bem-vindo a 2027.` : `${hello}! Hoje é o último dia de 2026.`;
+  setNum('dd', p2(Math.floor(t / D)));
+  setNum('hh', p2(Math.floor(t % D / H)));
+  setNum('mm', p2(Math.floor(t % H / 6e4)));
+  setNum('ss', p2(Math.floor(t % 6e4 / 1e3)));
+  setMsg(say(left));
+  rate = done && now - T < 6e4 ? 280 : left < 6e4 ? 450 : left < H ? 900 : 1600;
+
+  if (!done && left <= 10000) finalCount(Math.ceil(left / 1000));
+  if (done && !celebrated) party();
+
+  if (done) { $('wh').textContent = '0'; $('whl').textContent = 'já é 2027!'; }
+  else if (left >= H) { const h = Math.floor(left / H); $('wh').textContent = h; $('whl').textContent = h === 1 ? 'hora restante' : 'horas restantes'; }
+  else { $('wh').textContent = Math.ceil(left / 6e4); $('whl').textContent = 'minutos restantes'; }
+
+  const yp = Math.min(1, Math.max(0, (now - S) / (T - S)));
+  $('rg').setAttribute('stroke-dasharray', `${(yp * 100).toFixed(2)} 100`);
+  $('rp').textContent = pct(Math.floor(yp * 1e5) / 1e3, 3);
+
+  const d0 = new Date(now); d0.setHours(0, 0, 0, 0);
+  const d1 = new Date(d0); d1.setDate(d1.getDate() + 1);
+  const dp = (now - d0) / (d1 - d0);
+  const last = d0.getFullYear() === 2026 && d0.getMonth() === 11 && d0.getDate() === 31;
+  $('dl').textContent = last ? 'Último dia de 2026' : d0.getTime() === T ? 'Primeiro dia de 2027' : 'Hoje';
+  $('dp').textContent = pct(Math.floor(dp * 1000) / 10, 1);
+  $('db').style.width = (dp * 100).toFixed(2) + '%';
+  $('de').textContent = clock(now - d0).slice(0, 5) + ' passados';
+  $('dr').textContent = 'restam ' + clock(d1 - now).slice(0, 5);
+
+  $('cl').textContent = done ? '00:00:00' : clock(left + 999);
+  $('cll').textContent = done ? 'a virada já aconteceu' : 'até a meia-noite';
+
+  cities.forEach(([, off], i) => {
+    const r = UTC - off * H - now, li = $('c' + i);
+    li.classList.toggle('on', r <= 0);
+    li.lastChild.textContent = r <= 0 ? 'já em 2027' : 'em ' + short(r);
+  });
+}
+
+$('sim').addEventListener('click', () => {
+  shift = shift ? 0 : T - Date.now() - 12500;
+  $('sim').textContent = shift ? 'Voltar ao horário real' : 'Simular a virada';
+  celebrated = Date.now() + shift >= T; closed = false;
+  clearTimeout(ovTimer); closeOv(); closed = false;
+  tick();
+});
+
+/* rascunho do desejo sobrevive a uma nova versão da página */
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({draft: $('wi').value}));
+const start = d => { if (d?.draft) $('wi').value = d.draft; };
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+
+drawWishes();
+tick();
+setInterval(tick, 250);
+}
+</script>
+</body>
+</html>
